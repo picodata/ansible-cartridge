@@ -88,7 +88,7 @@ def backup_pack(instance_id, backups_dir, backup_files):
     )
     archive_path = os.path.join(backups_dir, archive_name)
 
-    with tarfile.open(archive_path, "w:gz") as tar:
+    with tarfile.open(archive_path, "w") as tar:
         for path in backup_files:
             if os.path.exists(path):
                 tar.add(path)
