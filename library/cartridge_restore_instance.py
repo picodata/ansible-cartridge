@@ -88,7 +88,7 @@ def get_tgz_conflicting_files(backup_path, ignore_func, instance_id):
     conflicting_files = []
     is_backup_of_correct_instance = False
 
-    with tarfile.open(backup_path, 'r:gz') as tar:
+    with tarfile.open(backup_path, 'r') as tar:
         for src_member in tar.getmembers():
             full_dst = os.path.join('/', src_member.name)
 
@@ -141,7 +141,7 @@ def get_dir_conflicting_files(backup_path, ignore_func, instance_id):
 
 
 def unpack_tgz(backup_path, uid, gid):
-    with tarfile.open(backup_path, 'r:gz') as tar:
+    with tarfile.open(backup_path, 'r') as tar:
         for src_member in tar.getmembers():
             dir_path = os.path.dirname(os.path.join('/', src_member.name))
             make_dirs(dir_path, uid, gid)
